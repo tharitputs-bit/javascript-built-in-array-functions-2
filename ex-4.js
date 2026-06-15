@@ -374,4 +374,12 @@ const bills = [
 ];
 
 // Start coding here
-const totalMembers;
+const totalMembers = bills.filter((bill)=>bill.member !== null)
+.map((bill)=>bill.member.name)
+.reduce((acc,curr)=>{ //acc = bills, curr = สมาชิกใน bills ที่จะวนมาทีละตัว
+  if(!acc.includes(curr)){ //ถ้าใน acc ไม่มีชื่อนี้อยู่
+    acc.push(curr) //ให้เพิ่มชื่อนั้น
+  }
+  return acc; //ส่งค่าคืนวนจนครบ
+},[]).length; //[] = เอาชื่อที่ไม่ซ้ำใส่ใน Array และ นับด้วย .length 
+console.log(`Unique Members Count: ${totalMembers}`);
