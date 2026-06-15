@@ -373,4 +373,6 @@ const bills = [
   },
 ];
 
-// Start coding here
+const totalBill = bills.reduce((acc, bill) => acc + bill.total, 0);
+const message = `Total bill transaction is ${totalBill}`;
+console.log(message); 

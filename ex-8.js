@@ -375,4 +375,12 @@ const bills = [
 
 // Start coding here
 
-const totalPaidByLocation;
+const totalPaidByLocation = bills.reduce((accumulator, bill) => {
+     if (accumulator[bill.location] === undefined) {
+        accumulator[bill.location] = 0;
+    } 
+     accumulator[bill.location] += bill.total;
+     return accumulator;    
+}, {});
+
+console.log(totalPaidByLocation);

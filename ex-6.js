@@ -1,8 +1,13 @@
 const carCollection = ["toyota", "fiat", "honda", "bmw"];
 
 function updateCarCollection(carBrand) {
-  // Start coding here
-}
+  if (!carCollection.includes(carBrand)) {
+    carCollection.push(carBrand);
+    return `New car collection is: ${carCollection}.`
+  } else {
+    return `${carBrand} already exists in position ${carCollection.indexOf(carBrand) + 1} of the car collection.`;
+  };
+};
 
 //ผลลัพธ์ที่ควรได้จาก Example case
 //ในกรณีที่ยังไม่มียี่ห้อรถใน carCollection
